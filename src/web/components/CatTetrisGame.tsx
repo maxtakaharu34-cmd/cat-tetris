@@ -7,7 +7,7 @@ import {
 } from '../lib/gameEngine';
 import { drawCatCell } from '../lib/catRenderer';
 import {
-  initAudio, playMove, playRotate, playDrop,
+  initAudio, play移動, playRotate, playDrop,
   playLineClear, playGameOver, playMeow, playPurr,
 } from '../lib/sounds';
 
@@ -35,7 +35,7 @@ export default function CatTetrisGame() {
   const soundRef = useRef(true);
   const lastDropRef = useRef(0);
   const animFrameRef = useRef(0);
-  const clearAnimRef = useRef<{ rows: number[]; startTime: number } | null>(null);
+  const clearAnimRef = useRef<{ rows: number[]; startタイム: number } | null>(null);
 
   // Sync refs
   useEffect(() => { gameStateRef.current = gameState; }, [gameState]);
@@ -48,7 +48,7 @@ export default function CatTetrisGame() {
     if (saved) setHighScore(parseInt(saved, 10));
   }, []);
 
-  const updateScore = useCallback((newScore: number) => {
+  const updateScore = useCallback((newスコア: number) => {
     scoreRef.current = newScore;
     setScore(newScore);
   }, []);
@@ -88,7 +88,7 @@ export default function CatTetrisGame() {
     const moved = { ...p, x: p.x - 1 };
     if (isValid(boardRef.current, moved)) {
       currentRef.current = moved;
-      sfx(playMove);
+      sfx(play移動);
     }
   }, [sfx]);
 
@@ -98,7 +98,7 @@ export default function CatTetrisGame() {
     const moved = { ...p, x: p.x + 1 };
     if (isValid(boardRef.current, moved)) {
       currentRef.current = moved;
-      sfx(playMove);
+      sfx(play移動);
     }
   }, [sfx]);
 
@@ -108,7 +108,7 @@ export default function CatTetrisGame() {
     const moved = { ...p, y: p.y + 1 };
     if (isValid(boardRef.current, moved)) {
       currentRef.current = moved;
-      sfx(playMove);
+      sfx(play移動);
     }
   }, [sfx]);
 
@@ -415,7 +415,7 @@ export default function CatTetrisGame() {
 
       ctx.fillStyle = '#e8d5f5';
       ctx.font = 'bold 13px monospace';
-      ctx.fillText('LEVEL', sx, statsY + 50);
+      ctx.fillText('レベル', sx, statsY + 50);
       ctx.fillStyle = '#2ecc71';
       ctx.font = 'bold 16px monospace';
       ctx.fillText(levelRef.current.toString(), sx, statsY + 70);
@@ -446,7 +446,7 @@ export default function CatTetrisGame() {
         ctx.fillStyle = '#fff';
         ctx.font = 'bold 28px monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('PAUSED', GAME_W / 2, TOTAL_H / 2 - 10);
+        ctx.fillText('一時停止', GAME_W / 2, TOTAL_H / 2 - 10);
         ctx.font = '14px monospace';
         ctx.fillText('Press P to resume', GAME_W / 2, TOTAL_H / 2 + 20);
         ctx.textAlign = 'left';
@@ -459,13 +459,13 @@ export default function CatTetrisGame() {
         ctx.fillStyle = '#e74c3c';
         ctx.font = 'bold 26px monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('GAME OVER', GAME_W / 2, TOTAL_H / 2 - 30);
+        ctx.fillText('ゲームオーバー', GAME_W / 2, TOTAL_H / 2 - 30);
         ctx.fillStyle = '#f1c40f';
         ctx.font = 'bold 18px monospace';
-        ctx.fillText(`Score: ${scoreRef.current}`, GAME_W / 2, TOTAL_H / 2 + 5);
+        ctx.fillText(`スコア: ${scoreRef.current}`, GAME_W / 2, TOTAL_H / 2 + 5);
         ctx.fillStyle = '#fff';
         ctx.font = '13px monospace';
-        ctx.fillText('Press ENTER to retry', GAME_W / 2, TOTAL_H / 2 + 35);
+        ctx.fillText('ENTERで再挑戦', GAME_W / 2, TOTAL_H / 2 + 35);
         ctx.textAlign = 'left';
       }
     };
@@ -599,7 +599,7 @@ export default function CatTetrisGame() {
 
       {/* Desktop keyboard guide */}
       <div className="hidden md:flex gap-4 text-xs text-gray-500 mt-1">
-        <span>← → Move</span>
+        <span>← → 移動</span>
         <span>↑ Rotate</span>
         <span>↓ Soft Drop</span>
         <span>Space Hard Drop</span>

@@ -31,7 +31,7 @@ function playTone(freq: number, duration: number, type: OscillatorType = 'square
   }
 }
 
-export function playMove() {
+export function play移動() {
   playTone(200, 0.05, 'square', 0.08);
 }
 
